@@ -1125,7 +1125,7 @@ local function makeToggle(parent,yPos,label,key,color,kbKey)
         lbl.Size=UDim2.new(0.7,0,1,0) lbl.Position=UDim2.new(0,8,0,0)
     end
     local bg=Instance.new("Frame",row) bg.Size=UDim2.new(0,44,0,22) bg.Position=UDim2.new(1,-50,0.5,-11)
-    bg.BackgroundColor3=Enabled[key] and onColor or Color3.fromRGB(25,20,35) bg.ZIndex=5
+    bg.BackgroundColor3=Enabled[key] and onColor or Color3.fromRGB(220,205,150) bg.ZIndex=5
     Instance.new("UICorner",bg).CornerRadius=UDim.new(1,0)
     local circ=Instance.new("Frame",bg) circ.Size=UDim2.new(0,16,0,16) circ.BackgroundColor3=Color3.new(1,1,1) circ.ZIndex=6
     circ.Position=Enabled[key] and UDim2.new(1,-19,0.5,-8) or UDim2.new(0,3,0.5,-8)
@@ -1134,7 +1134,7 @@ local function makeToggle(parent,yPos,label,key,color,kbKey)
     local isOn=Enabled[key] or false
     local function setVis(state,skip)
         isOn=state
-        TweenService:Create(bg,TweenInfo.new(0.2),{BackgroundColor3=state and onColor or Color3.fromRGB(25,20,35)}):Play()
+        TweenService:Create(bg,TweenInfo.new(0.2),{BackgroundColor3=state and onColor or Color3.fromRGB(220,205,150)}):Play()
         TweenService:Create(circ,TweenInfo.new(0.2,Enum.EasingStyle.Back),{Position=state and UDim2.new(1,-19,0.5,-8) or UDim2.new(0,3,0.5,-8)}):Play()
         if not skip then
             Enabled[key]=state
@@ -1157,11 +1157,11 @@ local function makeSlider(parent,yPos,label,minV,maxV,valKey,cb,isFloat)
     lbl.BackgroundTransparency=1 lbl.Text=label lbl.TextColor3=C.textDim lbl.Font=Enum.Font.GothamMedium lbl.TextSize=10 lbl.TextXAlignment=Enum.TextXAlignment.Left lbl.ZIndex=5
     local dv=Values[valKey]
     local vi=Instance.new("TextBox",cont) vi.Size=UDim2.new(0,52,0,16) vi.Position=UDim2.new(1,-56,0,2)
-    vi.BackgroundColor3=Color3.fromRGB(20,15,30) vi.Text=isFloat and string.format("%.2f",dv) or tostring(dv)
+    vi.BackgroundColor3=Color3.fromRGB(245,239,220) vi.Text=isFloat and string.format("%.2f",dv) or tostring(dv)
     vi.TextColor3=C.purpleLight vi.Font=Enum.Font.GothamBold vi.TextSize=10 vi.ClearTextOnFocus=false vi.ZIndex=5
     Instance.new("UICorner",vi).CornerRadius=UDim.new(0,4)
     local sbg=Instance.new("Frame",cont) sbg.Size=UDim2.new(0.9,0,0,7) sbg.Position=UDim2.new(0.05,0,0,28)
-    sbg.BackgroundColor3=Color3.fromRGB(20,15,30) sbg.ZIndex=5 Instance.new("UICorner",sbg).CornerRadius=UDim.new(1,0)
+    sbg.BackgroundColor3=Color3.fromRGB(245,239,220) sbg.ZIndex=5 Instance.new("UICorner",sbg).CornerRadius=UDim.new(1,0)
     local pct=(dv-minV)/(maxV-minV)
     local fill=Instance.new("Frame",sbg) fill.Size=UDim2.new(pct,0,1,0) fill.BackgroundColor3=C.purple fill.ZIndex=6 Instance.new("UICorner",fill).CornerRadius=UDim.new(1,0)
     local thumb=Instance.new("Frame",sbg) thumb.Size=UDim2.new(0,13,0,13) thumb.BackgroundColor3=Color3.new(1,1,1) thumb.ZIndex=7 thumb.Position=UDim2.new(pct,-6.5,0.5,-6.5) Instance.new("UICorner",thumb).CornerRadius=UDim.new(1,0)
@@ -1274,7 +1274,7 @@ do
     local l2=Instance.new("TextLabel",sw) l2.Size=UDim2.new(0.7,0,0.5,0) l2.Position=UDim2.new(0,8,0.5,0)
     l2.BackgroundTransparency=1 l2.Text=string.format("Phone %.1f  iPad %.1f",Values.phoneScale,Values.ipadScale) l2.TextColor3=C.textDim l2.Font=Enum.Font.Gotham l2.TextSize=9 l2.TextXAlignment=Enum.TextXAlignment.Left l2.ZIndex=5
     local sbg=Instance.new("Frame",sw) sbg.Size=UDim2.new(0,40,0,20) sbg.Position=UDim2.new(1,-46,0.5,-10)
-    sbg.BackgroundColor3=isIpad and C.purple or Color3.fromRGB(25,20,35) sbg.ZIndex=5
+    sbg.BackgroundColor3=isIpad and C.purple or Color3.fromRGB(220,205,150) sbg.ZIndex=5
     Instance.new("UICorner",sbg).CornerRadius=UDim.new(1,0)
     local sc=Instance.new("Frame",sbg) sc.Size=UDim2.new(0,14,0,14) sc.BackgroundColor3=Color3.new(1,1,1) sc.ZIndex=6
     sc.Position=isIpad and UDim2.new(1,-17,0.5,-7) or UDim2.new(0,3,0.5,-7)
@@ -1282,7 +1282,7 @@ do
     local sbtn=Instance.new("TextButton",sbg) sbtn.Size=UDim2.new(1,0,1,0) sbtn.BackgroundTransparency=1 sbtn.Text="" sbtn.ZIndex=7
     sbtn.MouseButton1Click:Connect(function()
         isIpad=not isIpad
-        TweenService:Create(sbg,TweenInfo.new(0.2),{BackgroundColor3=isIpad and C.purple or Color3.fromRGB(25,20,35)}):Play()
+        TweenService:Create(sbg,TweenInfo.new(0.2),{BackgroundColor3=isIpad and C.purple or Color3.fromRGB(220,205,150)}):Play()
         TweenService:Create(sc,TweenInfo.new(0.2,Enum.EasingStyle.Back),{Position=isIpad and UDim2.new(1,-17,0.5,-7) or UDim2.new(0,3,0.5,-7)}):Play()
         local newGs=isIpad and Values.ipadScale or Values.phoneScale
         Values.guiScale=newGs
