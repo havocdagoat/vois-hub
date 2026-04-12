@@ -145,7 +145,7 @@ local function setupSpeedDisplay()
     speedBB=Instance.new("BillboardGui") speedBB.AlwaysOnTop=true
     speedBB.Size=UDim2.new(0,120,0,28) speedBB.StudsOffset=Vector3.new(0,3.2,0) speedBB.Parent=hrp
     local lbl=Instance.new("TextLabel",speedBB) lbl.Name="SpeedLabel"
-    lbl.Size=UDim2.new(1,0,1,0) lbl.BackgroundTransparency=1 lbl.Text="0 studs/s"
+    lbl.Size=UDim2.new(1,0,1,0) lbl.BackgroundTransparency=1 lbl.Text="001 IS THE GOAT"
     lbl.TextColor3=Color3.fromRGB(186,85,255) lbl.Font=Enum.Font.GothamBold lbl.TextSize=14
     lbl.TextStrokeTransparency=0 lbl.TextStrokeColor3=Color3.new(0,0,0)
 end
