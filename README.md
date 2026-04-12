@@ -1225,7 +1225,7 @@ local function saveConfig()
         brainrotReturnLeft=brainrotReturnLeftEnabled,
         brainrotReturnRight=brainrotReturnRightEnabled,
         laggerMode=laggerToggled,
-        sideButtonsVisible=_G.K7SideButtonsVisible,
+        sideButtonsVisible=_G.ANGELICSideButtonsVisible,
         harderHitAnim=harderHitAnimEnabled,
         medusaCounter=medusaCounterEnabled,
         floatEnabled=floatEnabled,
@@ -1240,12 +1240,12 @@ local function saveConfig()
         tpAutoEnabled=G_tpAutoEnabled,
         autoPlayAfterTP=G_autoPlayAfterTP,
     }
-    if writefile then pcall(function() writefile("K7HubConfig.json",HttpService:JSONEncode(cfg)) end) end
+    if writefile then pcall(function() writefile("ANGELICHubConfig.json",HttpService:JSONEncode(cfg)) end) end
 end
 task.spawn(function() while task.wait(5) do saveConfig() end end)
 local function loadConfig()
-    if not (isfile and isfile("K7HubConfig.json")) then return end
-    local ok,cfg=pcall(function() return HttpService:JSONDecode(readfile("K7HubConfig.json")) end)
+    if not (isfile and isfile("ANGELICHubConfig.json")) then return end
+    local ok,cfg=pcall(function() return HttpService:JSONDecode(readfile("ANGELICHubConfig.json")) end)
     if not ok or not cfg then return end
     if cfg.normalSpeed  then NORMAL_SPEED=cfg.normalSpeed end
     if cfg.carrySpeed   then CARRY_SPEED=cfg.carrySpeed   end
@@ -1273,7 +1273,7 @@ local function loadConfig()
     if cfg.removeAccessories ~=nil then Enabled.RemoveAccessories=cfg.removeAccessories end
     if cfg.galaxyGravity then Values.GalaxyGravityPercent=cfg.galaxyGravity end
     if cfg.hopPower      then Values.HOP_POWER=cfg.hopPower                end
-    if cfg.sideButtonsVisible~=nil then _G.K7SideButtonsVisible=cfg.sideButtonsVisible end
+    if cfg.sideButtonsVisible~=nil then _G.ANGELICSideButtonsVisible=cfg.sideButtonsVisible end
     if cfg.carryMode~=nil then
         if cfg.dropBrainrotKey and Enum.KeyCode[cfg.dropBrainrotKey] then Keybinds.DropBrainrot=Enum.KeyCode[cfg.dropBrainrotKey] end
         if cfg.floatToggleKey and Enum.KeyCode[cfg.floatToggleKey] then Keybinds.FloatToggle=Enum.KeyCode[cfg.floatToggleKey] end
@@ -1378,9 +1378,9 @@ if cfg.fullAutoLeftKey and Enum.KeyCode[cfg.fullAutoLeftKey] then Keybinds.FullA
 end
 loadConfig()
 end)()
-_G.K7ScaleCallbacks = _G.K7ScaleCallbacks or {}
-_G.K7SideButtonsVisible = true
-_G.K7SetSideButtonsVisible = nil
+_G.ANGELICScaleCallbacks = _G.ANGELICScaleCallbacks or {}
+_G.ANGELICSideButtonsVisible = true
+_G.ANGELICSetSideButtonsVisible = nil
 ;(function()
 local tweenCache = {}
 local function getTween(obj, info, props)
@@ -1409,7 +1409,7 @@ local function playTick()
     tickSound:Play()
 end
 gui=Instance.new("ScreenGui")
-gui.Name="K7HubGUI"; gui.ResetOnSpawn=false; gui.DisplayOrder=10
+gui.Name="ANGELICHubGUI"; gui.ResetOnSpawn=false; gui.DisplayOrder=10
 gui.Parent=LocalPlayer:WaitForChild("PlayerGui")
 local topBar = Instance.new("Frame")
 topBar.Size = getMobileOptimized(UDim2.new(0,420,0,50),UDim2.new(0,280,0,40))
@@ -1599,7 +1599,7 @@ Instance.new("UICorner", closeBtn).CornerRadius = UDim.new(0, 8)
 local reopenBtn = Instance.new("TextButton", gui)
 reopenBtn.Size = UDim2.new(0,45,0,45); reopenBtn.Position = UDim2.new(0,10,0,70)
 reopenBtn.BackgroundColor3 = C_PURPLE; reopenBtn.BorderSizePixel = 0
-reopenBtn.Text = "K7"; reopenBtn.TextColor3 = C_WHITE
+reopenBtn.Text = "ANGELIC"; reopenBtn.TextColor3 = C_WHITE
 reopenBtn.Font = Enum.Font.GothamBlack; reopenBtn.TextSize = 16; reopenBtn.ZIndex = 20; reopenBtn.Visible = false
 reopenBtn.Parent = gui
 Instance.new("UICorner", reopenBtn).CornerRadius = UDim.new(0, 10)
@@ -1762,10 +1762,10 @@ local brLeftVisual, _brSwBgL, _brSwCircleL = createToggle(combatPage, "Brainrot 
             TweenService:Create(brSwBgR, TweenInfo.new(0.2, Enum.EasingStyle.Quint), {BackgroundColor3=C_SW_OFF}):Play()
             TweenService:Create(brSwCircleR, TweenInfo.new(0.2, Enum.EasingStyle.Back), {Position=UDim2.new(0,2,0.5,-10)}):Play()
         end
-        if _G.K7BRSetters and _G.K7BRSetters.right then _G.K7BRSetters.right(false) end
+        if _G.ANGELICBRSetters and _G.ANGELICBRSetters.right then _G.ANGELICBRSetters.right(false) end
     end
     brainrotReturnLeftEnabled = on
-    if _G.K7BRSetters and _G.K7BRSetters.left then _G.K7BRSetters.left(on) end
+    if _G.ANGELICBRSetters and _G.ANGELICBRSetters.left then _G.ANGELICBRSetters.left(on) end
 end)
 brSwBgL = _brSwBgL; brSwCircleL = _brSwCircleL
 local brRightVisual, _brSwBgR, _brSwCircleR = createToggle(combatPage, "Brainrot Return R", "", nil, false, O(), function(on)
@@ -1775,13 +1775,13 @@ local brRightVisual, _brSwBgR, _brSwCircleR = createToggle(combatPage, "Brainrot
             TweenService:Create(brSwBgL, TweenInfo.new(0.2, Enum.EasingStyle.Quint), {BackgroundColor3=C_SW_OFF}):Play()
             TweenService:Create(brSwCircleL, TweenInfo.new(0.2, Enum.EasingStyle.Back), {Position=UDim2.new(0,2,0.5,-10)}):Play()
         end
-        if _G.K7BRSetters and _G.K7BRSetters.left then _G.K7BRSetters.left(false) end
+        if _G.ANGELICBRSetters and _G.ANGELICBRSetters.left then _G.ANGELICBRSetters.left(false) end
     end
     brainrotReturnRightEnabled = on
-    if _G.K7BRSetters and _G.K7BRSetters.right then _G.K7BRSetters.right(on) end
+    if _G.ANGELICBRSetters and _G.ANGELICBRSetters.right then _G.ANGELICBRSetters.right(on) end
 end)
 brSwBgR = _brSwBgR; brSwCircleR = _brSwCircleR
-_G.K7BRSetters = {left=brLeftVisual, right=brRightVisual}
+_G.ANGELICBRSetters = {left=brLeftVisual, right=brRightVisual}
 local carryToggleCallback
 local speedClk, _speedSwBg, _speedSwCircle = createToggle(combatPage, "Carry Mode", "SpeedToggle", nil, speedToggled, O(), function(on)
     if on and laggerToggled then
@@ -2092,7 +2092,7 @@ do
             resetBtn.Text = "RESET"
             resetBtn.BackgroundColor3 = C_RED
             if writefile then
-                pcall(function() writefile("K7HubConfig.json", "{}") end)
+                pcall(function() writefile("ANGELICHubConfig.json", "{}") end)
             end
             resetBtn.Text = "DONE!"
             resetBtn.BackgroundColor3 = Color3.fromRGB(50,180,50)
@@ -2201,7 +2201,7 @@ whiteCircle.BackgroundColor3 = C_WHITE; whiteCircle.BorderSizePixel = 0; whiteCi
 Instance.new("UICorner", whiteCircle).CornerRadius = UDim.new(1, 0)
 local badgeText = Instance.new("TextLabel", buyerBadge)
 badgeText.Size = UDim2.new(1,-20,1,0); badgeText.Position = UDim2.new(0,18,0,0)
-badgeText.BackgroundTransparency = 1; badgeText.Text = "K7 Buyer"; badgeText.TextColor3 = C_WHITE
+badgeText.BackgroundTransparency = 1; badgeText.Text = "ANGELIC Buyer"; badgeText.TextColor3 = C_WHITE
 badgeText.Font = Enum.Font.GothamBold; badgeText.TextSize = 10; badgeText.TextXAlignment = Enum.TextXAlignment.Left; badgeText.ZIndex = 5
 local progressBar = Instance.new("Frame", gui)
 progressBar.Size = isMobile and UDim2.new(0,280,0,55) or UDim2.new(0,500,0,65)
@@ -2999,12 +2999,12 @@ local TweenService=game:GetService("TweenService")
 local Lighting=game:GetService("Lighting")
 local Workspace=game:GetService("Workspace")
 local LocalPlayer=Players.LocalPlayer
-local K7_BG=Color3.fromRGB(15,15,20)
-local K7_CARD=Color3.fromRGB(20,20,28)
-local K7_PURPLE=Color3.fromRGB(147,112,219)
-local K7_WHITE=Color3.fromRGB(255,255,255)
-local K7_RED=Color3.fromRGB(220,60,85)
-local K7_SW_OFF=Color3.fromRGB(40,40,50)
+local ANGELIC_BG=Color3.fromRGB(15,15,20)
+local ANGELIC_CARD=Color3.fromRGB(20,20,28)
+local ANGELIC_PURPLE=Color3.fromRGB(147,112,219)
+local ANGELIC_WHITE=Color3.fromRGB(255,255,255)
+local ANGELIC_RED=Color3.fromRGB(220,60,85)
+local ANGELIC_SW_OFF=Color3.fromRGB(40,40,50)
 local antiLagActive=false
 local removeAccessoriesActive=false
 local descendantConnection=nil
@@ -3076,11 +3076,11 @@ alGui.Parent=LocalPlayer:WaitForChild("PlayerGui")
 local alMain=Instance.new("Frame")
 alMain.Size=getMobileOptimized(UDim2.new(0,220,0,125),UDim2.new(0,200,0,110))
 alMain.Position=getMobileOptimized(UDim2.new(0.02,0,0.3,0),UDim2.new(0.02,0,0.35,0))
-alMain.BackgroundColor3=K7_BG; alMain.BorderSizePixel=0; alMain.Active=true
+alMain.BackgroundColor3=ANGELIC_BG; alMain.BorderSizePixel=0; alMain.Active=true
 alMain.ClipsDescendants=true; alMain.Parent=alGui
 Instance.new("UICorner",alMain).CornerRadius=UDim.new(0,12)
 local alStroke=Instance.new("UIStroke",alMain)
-alStroke.Color=K7_PURPLE; alStroke.Thickness=1.5
+alStroke.Color=ANGELIC_PURPLE; alStroke.Thickness=1.5
 do
     local drag,ds,sp=false
     alMain.InputBegan:Connect(function(inp)
@@ -3098,27 +3098,27 @@ do
 end
 local alTitle=Instance.new("TextLabel",alMain)
 alTitle.Size=UDim2.new(1,-60,0,25); alTitle.Position=UDim2.new(0,10,0,5)
-alTitle.BackgroundTransparency=1; alTitle.Text="Angelic ANTI LAG"; alTitle.TextColor3=K7_PURPLE
+alTitle.BackgroundTransparency=1; alTitle.Text="Angelic ANTI LAG"; alTitle.TextColor3=ANGELIC_PURPLE
 alTitle.Font=Enum.Font.GothamBlack; alTitle.TextSize=getMobileOptimized(14,12); alTitle.TextXAlignment=Enum.TextXAlignment.Left
 local alClose=Instance.new("TextButton",alMain)
 alClose.Size=UDim2.new(0,30,0,30); alClose.Position=UDim2.new(1,-35,0,2)
-alClose.BackgroundColor3=K7_RED; alClose.BorderSizePixel=0
-alClose.Text="×"; alClose.TextColor3=K7_WHITE; alClose.Font=Enum.Font.GothamBold; alClose.TextSize=20; alClose.ZIndex=5
+alClose.BackgroundColor3=ANGELIC_RED; alClose.BorderSizePixel=0
+alClose.Text="×"; alClose.TextColor3=ANGELIC_WHITE; alClose.Font=Enum.Font.GothamBold; alClose.TextSize=20; alClose.ZIndex=5
 Instance.new("UICorner",alClose).CornerRadius=UDim.new(0,8)
 local function createToggle(yPos,labelText,callback)
     local container=Instance.new("Frame",alMain)
     container.Size=UDim2.new(1,-20,0,32); container.Position=UDim2.new(0,10,0,yPos)
-    container.BackgroundColor3=K7_CARD; container.BorderSizePixel=0; container.ZIndex=3
+    container.BackgroundColor3=ANGELIC_CARD; container.BorderSizePixel=0; container.ZIndex=3
     Instance.new("UICorner",container).CornerRadius=UDim.new(0,6)
     local stroke=Instance.new("UIStroke",container)
-    stroke.Color=K7_PURPLE; stroke.Thickness=1; stroke.Transparency=0.8
+    stroke.Color=ANGELIC_PURPLE; stroke.Thickness=1; stroke.Transparency=0.8
     local label=Instance.new("TextLabel",container)
     label.Size=UDim2.new(1,-70,1,0); label.Position=UDim2.new(0,8,0,0)
-    label.BackgroundTransparency=1; label.Text=labelText; label.TextColor3=K7_WHITE
+    label.BackgroundTransparency=1; label.Text=labelText; label.TextColor3=ANGELIC_WHITE
     label.Font=Enum.Font.GothamBold; label.TextSize=getMobileOptimized(12,10); label.TextXAlignment=Enum.TextXAlignment.Left; label.ZIndex=4
     local switchBg=Instance.new("Frame",container)
     switchBg.Size=UDim2.new(0,40,0,20); switchBg.Position=UDim2.new(1,-48,0.5,-10)
-    switchBg.BackgroundColor3=K7_SW_OFF; switchBg.BorderSizePixel=0; switchBg.ZIndex=4
+    switchBg.BackgroundColor3=ANGELIC_SW_OFF; switchBg.BorderSizePixel=0; switchBg.ZIndex=4
     Instance.new("UICorner",switchBg).CornerRadius=UDim.new(1,0)
     local switchCircle=Instance.new("Frame",switchBg)
     switchCircle.Size=UDim2.new(0,16,0,16); switchCircle.Position=UDim2.new(0,2,0.5,-8)
@@ -3129,7 +3129,7 @@ local function createToggle(yPos,labelText,callback)
     btn.Size=UDim2.new(1,0,1,0); btn.BackgroundTransparency=1; btn.Text=""; btn.ZIndex=6
     btn.MouseButton1Click:Connect(function()
         isOn=not isOn
-        TweenService:Create(switchBg,TweenInfo.new(0.2,Enum.EasingStyle.Quint),{BackgroundColor3=isOn and K7_PURPLE or K7_SW_OFF}):Play()
+        TweenService:Create(switchBg,TweenInfo.new(0.2,Enum.EasingStyle.Quint),{BackgroundColor3=isOn and ANGELIC_PURPLE or ANGELIC_SW_OFF}):Play()
         TweenService:Create(switchCircle,TweenInfo.new(0.2,Enum.EasingStyle.Back),{Position=isOn and UDim2.new(1,-18,0.5,-8) or UDim2.new(0,2,0.5,-8)}):Play()
         if callback then callback(isOn) end
     end)
@@ -3139,7 +3139,7 @@ local function createToggle(yPos,labelText,callback)
     end)
     btn.MouseLeave:Connect(function()
         TweenService:Create(stroke,TweenInfo.new(0.15),{Transparency=0.8}):Play()
-        TweenService:Create(container,TweenInfo.new(0.15),{BackgroundColor3=K7_CARD}):Play()
+        TweenService:Create(container,TweenInfo.new(0.15),{BackgroundColor3=ANGELIC_CARD}):Play()
     end)
 end
 createToggle(35,"Anti Lag",function(on) if on then enableAntiLag() else disableAntiLag() end end)
@@ -3147,13 +3147,13 @@ createToggle(72,"Remove Accessories",function(on) if on then enableRemoveAccesso
 local alReopenBtn=Instance.new("TextButton",alGui)
 alReopenBtn.Size=UDim2.new(0,40,0,40)
 alReopenBtn.Position=getMobileOptimized(UDim2.new(0.02,0,0.3,0),UDim2.new(0.02,0,0.35,0))
-alReopenBtn.BackgroundColor3=K7_PURPLE; alReopenBtn.BorderSizePixel=0
-alReopenBtn.Text="AL"; alReopenBtn.TextColor3=K7_WHITE
+alReopenBtn.BackgroundColor3=ANGELIC_PURPLE; alReopenBtn.BorderSizePixel=0
+alReopenBtn.Text="AL"; alReopenBtn.TextColor3=ANGELIC_WHITE
 alReopenBtn.Font=Enum.Font.GothamBlack; alReopenBtn.TextSize=14; alReopenBtn.Visible=false; alReopenBtn.ZIndex=20
 Instance.new("UICorner",alReopenBtn).CornerRadius=UDim.new(0,10)
 alClose.MouseButton1Click:Connect(function() alMain.Visible=false; alReopenBtn.Visible=true end)
 alReopenBtn.MouseButton1Click:Connect(function() alMain.Visible=true; alReopenBtn.Visible=false end)
 alClose.MouseEnter:Connect(function() TweenService:Create(alClose,TweenInfo.new(0.15),{BackgroundColor3=Color3.fromRGB(255,80,100)}):Play() end)
-alClose.MouseLeave:Connect(function() TweenService:Create(alClose,TweenInfo.new(0.15),{BackgroundColor3=K7_RED}):Play() end)
-print("✅ K7 ANTI LAG GUI LOADED")
+alClose.MouseLeave:Connect(function() TweenService:Create(alClose,TweenInfo.new(0.15),{BackgroundColor3=ANGELIC_RED}):Play() end)
+print("✅ ANGELIC ANTI LAG GUI LOADED")
 end)()
