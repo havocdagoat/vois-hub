@@ -1108,7 +1108,7 @@ local rightSide=Instance.new("Frame",scroll) rightSide.Size=UDim2.new(0.48,0,0,3
 -- ============================================================
 local function makeToggle(parent,yPos,label,key,color,kbKey)
     local row=Instance.new("Frame",parent) row.Size=UDim2.new(1,-6,0,50) row.Position=UDim2.new(0,3,0,yPos)
-    row.BackgroundColor3=Color3.fromRGB(8,4,16) row.BorderSizePixel=0 row.ZIndex=4
+    row.BackgroundColor3=Color3.fromRGB(248,244,230) row.BorderSizePixel=0 row.ZIndex=4
     Instance.new("UICorner",row).CornerRadius=UDim.new(0,8)
     local rs=Instance.new("UIStroke",row) rs.Thickness=1 rs.Color=Color3.fromRGB(60,20,100) rs.Transparency=0.6
     local onColor=color or C.purple
@@ -1151,7 +1151,7 @@ end
 -- Slider builder
 local function makeSlider(parent,yPos,label,minV,maxV,valKey,cb,isFloat)
     local cont=Instance.new("Frame",parent) cont.Size=UDim2.new(1,-6,0,48) cont.Position=UDim2.new(0,3,0,yPos)
-    cont.BackgroundColor3=Color3.fromRGB(8,4,16) cont.BorderSizePixel=0 cont.ZIndex=4
+    cont.BackgroundColor3=Color3.fromRGB(248,244,230) cont.BorderSizePixel=0 cont.ZIndex=4
     Instance.new("UICorner",cont).CornerRadius=UDim.new(0,8)
     local lbl=Instance.new("TextLabel",cont) lbl.Size=UDim2.new(0.58,0,0,16) lbl.Position=UDim2.new(0,8,0,2)
     lbl.BackgroundTransparency=1 lbl.Text=label lbl.TextColor3=C.textDim lbl.Font=Enum.Font.GothamMedium lbl.TextSize=10 lbl.TextXAlignment=Enum.TextXAlignment.Left lbl.ZIndex=5
@@ -1267,7 +1267,7 @@ makeSlider(rightSide,rA(48),"R2 Z",-100,200,"R2_Z",function(v) Values.R2_Z=v upd
 makeSectionLabel(rightSide,rA(16),"── GUI Size ──")
 do
     local sw=Instance.new("Frame",rightSide) sw.Size=UDim2.new(1,-6,0,44) sw.Position=UDim2.new(0,3,0,rA(44))
-    sw.BackgroundColor3=Color3.fromRGB(8,4,16) sw.BorderSizePixel=0 sw.ZIndex=4
+    sw.BackgroundColor3=Color3.fromRGB(248,244,230) sw.BorderSizePixel=0 sw.ZIndex=4
     Instance.new("UICorner",sw).CornerRadius=UDim.new(0,8)
     local l=Instance.new("TextLabel",sw) l.Size=UDim2.new(0.7,0,0.5,0) l.Position=UDim2.new(0,8,0,4)
     l.BackgroundTransparency=1 l.Text="iPad Mode (off=Phone)" l.TextColor3=C.text l.Font=Enum.Font.GothamBold l.TextSize=11 l.TextXAlignment=Enum.TextXAlignment.Left l.ZIndex=5
